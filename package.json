@@ -1,0 +1,31 @@
+{
+  "name": "nordic-vscode",
+  "displayName": "Nordic Local Notebook",
+  "description": "Local-first research notebook adapter for NordicLab",
+  "version": "0.1.0",
+  "publisher": "aurora-ember-bio-lab",
+  "author": "Aurora Ember Cyber Bio Lab",
+  "license": "MIT",
+  "engines": { "vscode": "^1.84.0" },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "nordic.newStudy", "title": "Nordic: New study project" },
+      { "command": "nordic.search", "title": "Nordic: Search literature (paid)" },
+      { "command": "nordic.publish", "title": "Nordic: Prepare publication" },
+      { "command": "nordic.showCache", "title": "Nordic: Show cached sources" }
+    ],
+    "configuration": {
+      "title": "Nordic",
+      "properties": {
+        "nordic.apiBase": { "type": "string", "default": "https://www.nordiclab.app" },
+        "nordic.token": { "type": "string", "default": "", "description": "Personal access token" },
+        "nordic.vaultFolder": { "type": "string", "default": "nordic", "description": "Folder inside the workspace holding studies" }
+      }
+    }
+  },
+  "scripts": { "test": "node test/core.test.js" },
+  "dependencies": {}
+}
