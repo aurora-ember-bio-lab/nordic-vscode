@@ -127,6 +127,19 @@ async function publish() {
   }
 }
 
+async function buyPack() {
+  if (!token()) return vscode.window.showWarningMessage('Set nordic.token in settings');
+  const pack = await vscode.window.showQuickPick(['articles-20', 'articles-50', 'articles-100'], {
+    placeHolder: 'Article pack',
+  });
+  if (!pack) return;
+  const response = await api('POST', '/api/create-topup-session', { packId: pack });
+  if (!response || !response.url) {
+    return vscode.window.showErrorMessage('Nordic: checkout failed');
+  }
+  await vscode.env.openExternal(vscode.Uri.parse(response.url));
+}
+
 async function showCache() {
   const slug = currentSlug() || studies()[0];
   if (!slug) return vscode.window.showWarningMessage('Open a study note first');
@@ -143,6 +156,7 @@ function activate(context) {
     vscode.commands.registerCommand('nordic.search', search),
     vscode.commands.registerCommand('nordic.publish', publish),
     vscode.commands.registerCommand('nordic.showCache', showCache),
+    vscode.commands.registerCommand('nordic.buyPack', buyPack),
   );
 }
 

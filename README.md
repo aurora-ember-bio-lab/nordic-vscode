@@ -8,6 +8,7 @@ Third editor adapter for the Nordic local notebook. Same vault format as `nordic
 - `Nordic: Search literature (paid)` — checks entitlements, saves results and BibTeX locally
 - `Nordic: Prepare publication` — confidential guard, job submission, background polling, result file
 - `Nordic: Show cached sources`
+- `Nordic: Buy article pack` — Stripe Checkout for 20, 50 or 100 article credits
 
 Settings: `nordic.apiBase`, `nordic.token`, `nordic.vaultFolder`.
 
