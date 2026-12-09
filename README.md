@@ -9,6 +9,10 @@ Third editor adapter for the Nordic local notebook. Same vault format as `nordic
 - `Nordic: Prepare publication` — confidential guard, job submission, background polling, result file
 - `Nordic: Show cached sources`
 - `Nordic: Buy article pack` — Stripe Checkout for 20, 50 or 100 article credits
+- `Nordic: New note from free template` — one of 10 bundled free templates
+- `Nordic: Buy and import premium template` — one of 24 updated server-hosted templates (1 credit)
+
+Hybrid model: free templates are local and static; premium templates are hosted, updated and charged once.
 
 Settings: `nordic.apiBase`, `nordic.token`, `nordic.vaultFolder`.
 

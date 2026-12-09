@@ -16,7 +16,9 @@
       { "command": "nordic.search", "title": "Nordic: Search literature (paid)" },
       { "command": "nordic.publish", "title": "Nordic: Prepare publication" },
       { "command": "nordic.showCache", "title": "Nordic: Show cached sources" },
-      { "command": "nordic.buyPack", "title": "Nordic: Buy article pack" }
+      { "command": "nordic.buyPack", "title": "Nordic: Buy article pack" },
+      { "command": "nordic.newTemplate", "title": "Nordic: New note from free template" },
+      { "command": "nordic.buyTemplate", "title": "Nordic: Buy and import premium template" }
     ],
     "configuration": {
       "title": "Nordic",

@@ -127,6 +127,36 @@ async function publish() {
   }
 }
 
+async function newTemplate() {
+  const id = await vscode.window.showQuickPick(core.freeTemplates().map((t) => t.id), {
+    placeHolder: 'Free template (bundled, no updates)',
+  });
+  if (!id) return;
+  const template = core.freeTemplates().find((t) => t.id === id);
+  if (!template) return;
+  const dir = path.join(vaultRoot(), 'projects', 'notes');
+  fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, core.cacheKey(id) + '.md');
+  fs.writeFileSync(file, template.body, 'utf8');
+  await vscode.window.showTextDocument(vscode.Uri.file(file));
+}
+
+async function buyTemplate() {
+  if (!token()) return vscode.window.showWarningMessage('Set nordic.token in settings');
+  const id = await vscode.window.showQuickPick(core.premiumTemplates().map((t) => t.id), {
+    placeHolder: 'Premium template (1 credit, updated)',
+  });
+  if (!id) return;
+  const response = await api('GET', '/api/template-store/' + encodeURIComponent(id) + '/download');
+  if (!response || !response.body) return vscode.window.showErrorMessage('Nordic: purchase failed');
+  const dir = path.join(vaultRoot(), 'projects', 'notes');
+  fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, core.cacheKey(id) + '.md');
+  fs.writeFileSync(file, response.body, 'utf8');
+  await vscode.window.showTextDocument(vscode.Uri.file(file));
+  vscode.window.showInformationMessage('Nordic: imported template' + (response.charged ? ' (1 credit)' : ' (already owned)'));
+}
+
 async function buyPack() {
   if (!token()) return vscode.window.showWarningMessage('Set nordic.token in settings');
   const pack = await vscode.window.showQuickPick(['articles-20', 'articles-50', 'articles-100'], {
@@ -157,6 +187,8 @@ function activate(context) {
     vscode.commands.registerCommand('nordic.publish', publish),
     vscode.commands.registerCommand('nordic.showCache', showCache),
     vscode.commands.registerCommand('nordic.buyPack', buyPack),
+    vscode.commands.registerCommand('nordic.newTemplate', newTemplate),
+    vscode.commands.registerCommand('nordic.buyTemplate', buyTemplate),
   );
 }
 
